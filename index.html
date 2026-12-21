@@ -273,10 +273,10 @@ section{padding:72px 64px 0}
 #pout #ptxt{height:min(72vh,680px)}
 #pm .pm-btn{margin-bottom:0}
 }</style>
-<style id="anim">.k13t,.k13s{animation-play-state:paused!important}.k13-on .k13t,.k13-on .k13s{animation-play-state:running!important}.k13-on .k13s{animation-delay:.9s!important}</style>
-<script>(()=>{const els=[...document.querySelectorAll('.k13t,.k13s')];if(!('IntersectionObserver'in window)){els.forEach(e=>e.parentElement.classList.add('k13-on'));return}
-const box=e=>e.closest('details,article,.it,.flx,.syx')||e.parentElement.parentElement;const set=new Set(els.map(box));
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('k13-on');io.unobserve(x.target)}}),{threshold:.35});set.forEach(b=>io.observe(b));})();</script>
+<style id="anim">.k13t,.k13s{animation-play-state:paused!important}.k13t.k13-on,.k13s.k13-on{animation-play-state:running!important}.k13s.k13-on{animation-delay:.5s!important}</style>
+<script>(()=>{const els=[...document.querySelectorAll('.k13t,.k13s')];const on=e=>e.classList.add('k13-on');
+if(!('IntersectionObserver'in window)){els.forEach(on);return}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){on(x.target);io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -12% 0px'});els.forEach(e=>io.observe(e));})();</script>
 
 </body>
 </html>
