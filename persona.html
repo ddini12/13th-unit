@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페르소나 만들기 · 기태헌</title>
+<meta name="claude:search" content="롤플레이 캐릭터 기태헌의 소개글. 흰 해군 정복 화보에 찢은 종이와 해도 눈금을 얹은 차가운 청백색 페이지다. 인사기록카드, 외형, 해군으로 위장한 국가 직속 퇴마팀 13특임대, 팀원 세 명의 화보와 증언, 시작 장면 여덟 개, 사건 명령어 쓰는 법, 옆으로 넘겨 보는 시작 장면 원문을 담았다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--p:#f5f7f9;--k:#171a1f;--g:#5d6670;--l:#c6ced6;--b:#3c6590;--s:#d5e2ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#dfe5eb;color:var(--k);font:15.5px/1.85 'Gowun Batang','Nanum Myeongjo',serif;overflow-x:clip}
+p{margin:0 0 12px;text-align:justify}
+h1,h2,h3,blockquote{word-break:keep-all}
+h1,h2,h3{font-family:'Nanum Myeongjo','Gowun Batang',serif;font-weight:800;margin:0;line-height:1.25}
+h2{font-size:clamp(27px,7.2vw,32px);margin-bottom:18px}
+.page{max-width:680px;margin:0 auto;background:var(--p);position:relative;overflow:hidden}
+
+section{padding:56px 24px 0}
+small{font-size:13px;color:var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<section style="padding-top:0;padding-bottom:0"><a class="pm-back" href="index.html">← 기태헌 소개로 돌아가기</a> <a class="pm-back" style="float:right" href="world.html">세계관 · 괴이 도감 → <small style="font-weight:400;color:var(--g)">(몰라도 플레이 가능)</small></a></section><style>.pm-back{display:inline-block;margin:24px 0 8px;color:var(--b);font-weight:700;text-decoration:none}.pm-back:hover{text-decoration:underline}#pm h2{margin-top:8px}</style>
+<section id="pm">
+<h2>페르소나 만들기</h2>
+<p class="pm-lead">세계관이 넓어서 처음엔 뭘 적을지 막막할 수 있습니다. 신분을 고르면 그 신분에 맞는 <b>추천 배경, 특기, 무기</b>가 나오고, 고르는 대로 칸이 채워집니다. 채워진 글은 마음대로 고쳐도 됩니다. 결과는 영어로 나오고, 직접 적은 내용은 적은 그대로 들어갑니다.</p>
+<div class="pm-wrap">
+<form id="pf" onsubmit="return false">
+<fieldset class="pm-paste"><legend>원래 쓰던 시트가 있다면 (선택)</legend>
+<p class="pm-desc" style="margin:0 0 8px">쓰던 페르소나 시트를 붙여 넣고 <b>칸에 나눠 넣기</b>를 누르면 「이름: ○○」, 「외모: ○○」처럼 적힌 줄을 알아서 찾아 아래 칸에 넣어 줍니다. 못 알아본 줄은 「더 적고 싶은 것」에 들어갑니다.</p>
+<textarea id="k_src" rows="5" placeholder="예:&#10;이름: 서하윤&#10;나이: 27&#10;외모: 어깨까지 오는 검은 머리&#10;성격: 겁은 많은데 입은 안 짐"></textarea>
+<div class="pm-btn" style="margin-top:10px"><button type="button" id="k_go" class="pm-sub">칸에 나눠 넣기</button><span id="k_msg" class="pm-desc"></span></div>
+<label class="pm-keep"><input type="checkbox" id="k_keep"> 원래 시트는 그대로 두고, <b>13특임대 설정만 덧붙이기</b><small>결과 맨 위에 붙여 넣은 시트가 그대로 들어가고, 그 아래에 고른 설정만 붙습니다. 기본 정보랑 사람됨 칸은 자동으로 빠집니다.</small></label>
+</fieldset>
+<fieldset><legend>1. 신분</legend>
+<div class="pm-roles" role="radiogroup" id="p_roles"></div>
+<div class="pm-info" id="r_info"></div>
+</fieldset>
+<fieldset><legend>2. 기본<label class="pm-inc"><input type="checkbox" data-inc="basic" checked>결과에 넣기</label></legend><div class="pm-g">
+<label>이름<input id="p_name" placeholder="예: 서하윤"></label>
+<label>나이<input id="p_age" type="number" min="20" value="27"></label>
+<label>성별<select id="p_sex"><option value="female">여자</option><option value="male">남자</option><option value="nonbinary">논바이너리</option><option value="">적지 않음</option></select></label>
+<label class="pm-mil">계급<select id="p_rank"><option>하사</option><option>중사</option><option>상사</option><option>소위</option><option selected>중위</option><option>대위</option><option>군무원</option></select></label>
+<label>키·몸무게<input id="p_body" placeholder="예: 167cm, 52kg"></label>
+</div></fieldset>
+<fieldset class="pm-ent"><legend>3. 관리 개체 정보<label class="pm-inc"><input type="checkbox" data-inc="ent" checked>결과에 넣기</label></legend>
+<div class="pm-info"><b>국가 관리 개체란?</b> 나라가 가두지도 없애지도 못해서 대신 관리하는, 사람이 아닌 존재입니다. 요괴, 신수, 오래된 혼령 같은 것들이고, 저마다 관리 번호와 담당자와 계약 조건이 있습니다. 서류의 이름과 정체 칸은 검은 줄로 지워져 있고, 13특임대에서는 문해란 준장이 담당하고 제3팀 봉인반이 관리합니다.<br><b>협조 개체</b>는 스스로 나라를 돕기로 한 쪽이라 마음먹으면 떠날 수 있습니다. 나라가 눈치를 봅니다.<br><b>귀속 개체</b>는 사람한테 죄를 지어서, 다른 호의적인 개체가 약속이나 물건으로 묶어 나라에 넘긴 쪽입니다. 형을 사는 중이라 감시를 받고, 묶어 준 쪽이 책임을 집니다.<br>신수도 사람의 잔인함이나 원한에 오래 젖으면 <b>타락</b>해서 착한 성질이 반대로 뒤집힐 수 있습니다.</div>
+<div class="pm-g">
+<label>종족<select id="e_race"></select></label>
+<label class="pm-own">직접 적은 종족<input id="e_what" placeholder="예: 바다에서 올라온 이름 없는 것"></label>
+<label>종류<select id="e_kind"><option value="coop">협조 개체 (스스로 돕기로 함)</option><option value="bound">귀속 개체 (죄를 지어 묶임)</option></select></label>
+<label>겉모습<select id="e_look"><option value="passes as human">사람처럼 보임</option><option value="mostly human, with tells that show when careless">거의 사람, 가끔 티가 남</option><option value="clearly not human">누가 봐도 사람 아님</option></select></label>
+<label>상태<select id="e_fall"><option value="">멀쩡함</option><option value="Showing early signs of falling (타락): a dulled color, a gentle trait starting to turn.">타락 조짐이 보임</option><option value="Fell (타락) once and was brought back; the scars and the hunger remain.">타락했다가 돌아옴</option></select></label>
+<label>나이(실제)<input id="e_years" placeholder="예: 구백 년쯤"></label>
+<label class="wide">종족 특징<textarea id="e_trait" rows="2"></textarea></label>
+<label class="wide">본모습<textarea id="e_form" rows="2"></textarea></label>
+<label class="wide">크기<input id="e_size"></label>
+<label class="wide">몸의 능력 (오감, 힘, 속도)<textarea id="e_body" rows="2"></textarea></label>
+<label class="wide">도술·특수 능력<textarea id="e_power" rows="2"></textarea></label>
+<label class="wide">약점<textarea id="e_weak" rows="2"></textarea></label>
+<label class="wide">13특임대에서 쓸모<textarea id="e_use" rows="2"></textarea><small>특수임무대에 온 이상 쓸데가 있습니다. 어디에 쓰이는지 적어 주세요.</small></label>
+<label class="wide pm-cp">돕는 이유<textarea id="e_why" rows="2"></textarea></label>
+<label class="wide pm-bd">지은 죄<textarea id="e_crime" rows="2"></textarea></label>
+<label class="wide pm-bd">묶은 존재와 묶은 방법<textarea id="e_binder" rows="2"></textarea></label>
+<div class="wide"><b class="pm-lab">관리 조건</b> <small>눌러서 고르기, 여러 개 가능</small><div class="pm-chips" id="e_terms"></div></div>
+</div>
+<small class="pm-note">종족을 고르면 본모습, 크기, 몸의 능력, 도술, 약점, 쓸모, 돕는 이유나 지은 죄, 어울리는 무기와 기술까지 추천이 들어갑니다.</small>
+</fieldset>
+<fieldset class="pm-hum"><legend>3. 배경<label class="pm-inc"><input type="checkbox" data-inc="bg" checked>결과에 넣기</label></legend><div class="pm-g">
+<label class="wide">추천 배경<select id="p_bg"></select></label>
+<label class="wide">배경 이야기<textarea id="p_bgtx" rows="3"></textarea><small>추천 배경을 고르면 들어갑니다. 마음대로 고쳐도 됩니다.</small></label>
+</div></fieldset>
+<fieldset><legend>4. 무기와 퇴마 기술<label class="pm-inc"><input type="checkbox" data-inc="weap" checked>결과에 넣기</label></legend><div class="pm-g">
+<label>퇴마 도구<select id="w_ex"></select></label>
+<label class="pm-mw">군 장비<select id="w_mil"></select></label>
+<div class="wide pm-desc" id="w_desc"></div>
+<label>퇴마 기술<select id="w_tech"></select></label>
+<label>기술 수준<select id="w_lv"><option value="a beginner">배우는 중</option><option value="competent" selected>쓸 만함</option><option value="exceptional, the best in the unit">부대에서 제일 잘함</option></select></label>
+<div class="wide pm-desc" id="t_desc"></div>
+<label class="wide pm-town">직접 적은 기술<input id="t_own" placeholder="예: 동해안 별신굿 장단"></label>
+<label class="wide pm-wown">직접 적은 무기<input id="w_own" placeholder="예: 할아버지가 남긴 놋쇠 방울"></label>
+<div class="wide"><button type="button" id="prand" class="pm-sub">이 신분에 맞게 무기·기술 추천</button></div>
+</div></fieldset>
+<fieldset><legend>5. 사람됨<label class="pm-inc"><input type="checkbox" data-inc="self" checked>결과에 넣기</label></legend><div class="pm-g">
+<label class="wide">외모<textarea id="p_look" rows="2" placeholder="예: 어깨까지 오는 검은 머리, 늘 졸린 눈, 왼손에 붉은 실 팔찌"></textarea></label>
+<label class="wide">성격<textarea id="p_pers" rows="2" placeholder="예: 겁은 많은데 입은 안 짐. 할 말은 다 함"></textarea></label>
+<div class="wide"><b class="pm-lab">성격 추천</b> <small>누르면 성격 칸에 더해집니다</small><div class="pm-chips" id="c_pers"></div></div>
+<label class="wide">잘하는 것<input id="p_skill" placeholder="아래 추천을 눌러도 됩니다"></label>
+<div class="wide"><div class="pm-chips" id="c_skill"></div></div>
+<label class="pm-see">괴이를<select id="p_see"></select></label>
+<label>태헌과<select id="p_rel"></select></label>
+<div class="wide pm-desc" id="d_rel"></div>
+<label class="wide">더 적고 싶은 것<textarea id="p_more" rows="2" placeholder="자유롭게"></textarea></label>
+</div></fieldset>
+<div class="pm-btn"><button type="button" id="pgo">만들기</button><span id="perr" class="pm-err" role="status"></span></div>
+</form>
+<div id="pout" hidden><textarea id="ptxt" rows="14" readonly placeholder="칸을 채우고 만들기를 누르면 여기에 결과가 나옵니다."></textarea><div class="pm-btn"><button type="button" id="pcp">복사하기</button><span id="pmsg" role="status"></span></div></div>
+</div>
+</section>
+<style>
+#pm .pm-lead{margin:0 0 18px}
+#pm fieldset{border:1px solid var(--l);border-radius:10px;margin:0 0 14px;padding:14px 16px 16px;background:#fff}
+#pm legend{padding:0 6px;font-weight:700;color:var(--b);font-size:14.5px}
+#pm .pm-roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+#pm .pm-roles label{display:block;cursor:pointer}
+#pm .pm-roles input{position:absolute;opacity:0}
+#pm .pm-roles span{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--l);border-radius:8px;font-weight:700;line-height:1.4}
+#pm .pm-roles small{display:block;font-weight:400;font-size:12.5px;color:var(--g)}
+#pm .pm-roles input:checked+span{border-color:var(--b);background:var(--s);box-shadow:inset 0 0 0 1px var(--b)}
+#pm .pm-roles input:focus-visible+span{outline:2px solid var(--b);outline-offset:2px}
+#pm .pm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+#pm .pm-g label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:700;color:var(--k)}
+#pm .wide{grid-column:1/-1}
+#pm small{font-weight:400;color:var(--g);font-size:12px}
+#pm .pm-lab{font-size:13.5px}
+#pm input:not([type=radio]),#pm select,#pm textarea{font:inherit;font-weight:400;font-size:15px;padding:8px 10px;border:1px solid var(--l);border-radius:6px;background:var(--p);color:var(--k);width:100%;box-sizing:border-box}
+#pm textarea{resize:vertical}
+#pm .pm-info{margin:14px 0 0;padding:12px 14px;background:var(--s);border-radius:8px;font-size:14px;line-height:1.75}
+#pm .pm-ent .pm-info{margin:0 0 14px}
+#pm .pm-info b{color:var(--b)}
+#pm .pm-desc{font-size:13.5px;color:var(--g);line-height:1.6;margin-top:-4px}
+#pm .pm-note{display:block;margin-top:10px}
+#pm .pm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#pm .pm-chips button{font:inherit;font-size:13.5px;font-weight:400;padding:5px 11px;border:1px solid var(--l);border-radius:999px;background:var(--p);color:var(--k);cursor:pointer}
+#pm .pm-chips button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+#pm .pm-btn{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+#pm .pm-btn>button{font:inherit;font-weight:700;padding:10px 22px;border:0;border-radius:8px;background:var(--b);color:#fff;cursor:pointer}
+#pm .pm-sub{white-space:nowrap;font:inherit;font-weight:700;background:transparent;color:var(--b);border:1px solid var(--b);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+#pm #ptxt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;background:#1d1f24;color:#e8eaee;border-color:#1d1f24}
+#pm #pmsg{color:var(--b);font-weight:700;font-size:14px}
+#pm .pm-err{color:#b3261e;font-size:14px}
+#pm [hidden]{display:none!important}
+#pm .pm-inc{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-size:12.5px;font-weight:400;color:var(--g);cursor:pointer}
+#pm .pm-inc input,#pm .pm-keep input{width:auto!important;margin:0}
+#pm .pm-keep{display:block;margin-top:12px;font-size:14px;cursor:pointer;line-height:1.6}
+#pm .pm-keep small{display:block;margin-left:22px}
+#pm fieldset.pm-off>:not(legend){opacity:.4}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i),f=$('pf');
+const ROLES={
+rookie:{n:"제1팀 신입",s:"추천 장면: 점호",mil:1,en:"a new member of Team 1 (제1팀), the field team of the 13th Special Mission Unit, on their first jobs",
+info:"태헌이 이끄는 현장 팀에 막 들어온 대원입니다. 군사 작전도 나가고 퇴마 현장도 나갑니다. 13특임대 규칙(무전에서 본명 금지, 문마다 머릿수 세기, 소금과 쇠)을 아직 몸에 익히는 중입니다. 태헌은 신입을 이름 대신 「신입」이라고 부릅니다.",
+bg:[["무당 집안 출신","외가가 대대로 무당 집안이다. 신내림은 끝까지 거부했지만 어릴 때부터 귀신 기척을 느꼈다. 문해란 준장이 직접 찾아와 데려갔다."],["괴이 사건 생존자","어릴 때 바닷가 마을에서 가족을 잃은 사건의 유일한 생존자다. 몇 년 뒤 그 사건 서류를 찾아냈는데, 맨 아래에 13특임대 도장이 찍혀 있었다."],["특수전 수료 직후 차출","해군 특수전 교육을 수석으로 마치자마자 이유도 모른 채 3번 부두로 발령받았다. 몸은 최고인데 귀신 쪽은 완전히 초짜다."],["절에서 자람","절에서 자랐다. 경을 외울 줄 알고, 목탁 소리로 잡귀를 쫓는 법을 노스님한테 배웠다. 군대에 온 이유는 아무한테도 말 안 했다."],["해경 출신 특채","해경 시절 건져 올린 시신들이 밤마다 이름을 불러서 사표를 냈다. 사표를 낸 그날 저녁 모르는 번호로 전화가 왔다."]],
+sk:["잠수","응급처치","사격","무전·통신","경 외우기","부적 따라 그리기","눈치","달리기","체력","기척 느끼기"]},
+member:{n:"제1팀 대원",s:"추천 장면: 일신상의 사정, 네 시간",mil:1,en:"a member of Team 1 (제1팀), the field team of the 13th Special Mission Unit, one of Taeheon's own people for some time",
+info:"이미 태헌 밑에서 한동안 현장을 뛴 대원입니다. 백사, 타이탄, 글리치와 손발이 맞고, 부대의 숨은 규칙과 소금 창고 위치도 압니다. 태헌이 직접 뽑아 온 사람이라서, 태헌은 절대 남한테 안 넘깁니다.",
+bg:[["현장 의무 담당","현장에서 사람도 꿰매고, 괴이한테 긁힌 상처도 다룬다. 소금물과 쑥으로 하는 처치를 해진한테 배웠다."],["저격 담당","멀리서 지켜보고 멀리서 끝낸다. 조준경 너머로는 가끔 이든처럼 그것들이 보인다."],["잠수 담당","물에 빠진 것들을 건지러 들어간다. 물귀신이 발목을 잡아도 숨을 참는 법을 안다."],["의식 담당","율이 협상하고 해진이 부적을 쓰면, 마지막 의식은 이 사람이 치른다. 제사상 차리는 순서를 외우고 있다."],["통역·감청","외국어 다섯 개, 그리고 죽은 사람들이 무전에 섞어 보내는 말을 받아 적는다."]],
+sk:["봉합","저격","잠수","의식 진행","감청","외국어","폭파","운전","협상 보조","소금선 긋기"]},
+otherteam:{n:"다른 팀 대원",s:"제2팀, 제3팀, 지원반",mil:1,en:"a member of the 13th Special Mission Unit outside the field team",
+info:"13특임대에는 현장 팀인 제1팀 말고도 팀이 더 있습니다. <b>제2팀 조사반</b>은 국민 제보와 기록을 분석하고, <b>제3팀 봉인반</b>은 소금 창고, 봉인물, 국가 관리 개체를 지키고, <b>지원반</b>은 의무, 보급, 위장 서류를 맡습니다. 제1팀과는 매일 부딪히는 사이입니다.",
+bg:[["제2팀 조사반 분석관","Team 2 (제2팀, 조사반)","전국 민원과 신고 중에서 괴이일지도 모르는 걸 골라내는 사람이다. /사연 서류를 처음 읽는 것도, 제1팀한테 넘기는 것도 이 사람이다."],["제3팀 봉인반 관리관","Team 3 (제3팀, 봉인반)","소금 창고 열쇠를 가진 사람이다. 봉인된 물건과 관리 개체의 상태를 매일 기록하고, 아무도 안 여는 네 번째 캐비닛 옆 자리에 앉는다."],["지원반 보급관","the support section (지원반)","소금 몇 포대, 붉은 실 몇 타래, 쇠탄 몇 상자. 제1팀이 쓰는 모든 걸 구해 온다. 쌀 품질에는 유난히 까다롭다."],["지원반 위장 담당","the support section (지원반)","제1팀이 신분을 바꿔 들어갈 때 명함, 회사, 가족사진까지 만들어 준다. 이든이 만든 서류에 사람 냄새를 입히는 쪽이다."]],
+sk:["자료 분석","민원 읽기","기록 정리","봉인물 관리","보급","위조","회계","민속 지식","한문 읽기"]},
+doctor:{n:"의무대 군의관",s:"추천 장면: 마취 없이",mil:1,en:"a military doctor (군의관) at the base medical unit in Jinhae, outside the 13th",
+info:"진해 기지 의무대의 군의관입니다. 13특임대 소속은 아니지만, 그 부대 사람들이 밤에 몰래 다쳐서 찾아옵니다. 설명 안 되는 상처(손자국 모양 동상, 바닷물이 나오는 상처)를 처음 보게 되는 사람이기도 합니다.",
+bg:[["단기 복무 군의관","의대를 졸업하고 군의관으로 삼 년 복무 중이다. 제대만 기다리고 있었는데, 요즘 밤마다 이상한 환자가 온다."],["외상외과 출신","대학병원 외상센터에서 일하다 입대했다. 웬만한 상처엔 눈도 깜빡 안 한다. 설명 안 되는 상처만 빼고."],["정신건강의학과 군의관","장병 상담을 맡고 있다. 귀신을 봤다는 병사가 너무 많아서, 기록을 따로 모으기 시작했다."],["한의사 출신 군의관","침과 뜸을 쓴다. 할머니한테 배운 거라며 쑥뜸을 이상한 자리에 뜬다. 근데 그게 잘 듣는다."]],
+sk:["봉합","외과 수술","응급처치","상담","침·뜸","약 조제","침착함","부검 지식"]},
+civilian:{n:"민간인",s:"추천 장면: 입항 아홉 시간 전, 한 쌍",mil:0,en:"a civilian with no connection to the military",
+info:"군대와 아무 상관 없는 사람입니다. 사건에 휘말려서 13특임대를 처음 만나게 됩니다. 나라는 13특임대가 없다고 하니까, 본 걸 말해도 아무도 안 믿어 줍니다.",
+bg:[["민속학 대학원생","굿과 무속을 연구하는 대학원생이다. 현장 조사를 갔다가 기록에 없는 의식을 봐 버렸다."],["실종 사건 기자","바닷가 연쇄 실종을 쫓는 기자다. 현장마다 같은 놋쇠 꼬리표가 있다는 걸 혼자 알아챘다."],["염습사","돌아가신 분을 씻기고 입히는 일을 한다. 가끔 시신이 눈을 뜬다. 그럴 때 하는 말이 있다."],["해양 사진작가","바다와 배를 찍는다. 최근에 찍은 사진마다 없는 배가 한 척씩 찍혀 있다."],["팬텀 사건 유족","가족이 바다에서 사라졌다. 돌아온 유품에 배의 타륜이 찍힌 놋쇠 꼬리표가 묶여 있었다."],["무역회사 직원","블라디보스토크와 동해를 오가며 일한다. 누가 맡긴 가방을 들고 배에 탔다."]],
+sk:["사진","취재","한문 읽기","민속 지식","운전","외국어","염습","눈치","거짓말 알아채기"]},
+mistake:{n:"서류 착오 일반인",s:"추천 장면: 착오",mil:0,en:"an ordinary person with no combat or occult training, assigned to the 13th Special Mission Unit by a personnel-system error (a mix-up with someone of the same name); sending them back takes six weeks",
+info:"인사 시스템 오류로 동명이인 대신 13특임대에 발령받았습니다. 반송까지 육 주. 그동안 진짜 현장에 끌려다니게 됩니다. 태헌은 처음엔 귀찮아하지만 안 죽게는 해 줍니다.",
+bg:[["행정병","경리 업무로 입대한 행정병이다. 엑셀이 특기다. 총은 훈련소에서 쏴 본 게 다다."],["신입 군무원","행정직 군무원 시험에 붙어 첫 출근한 날, 발령지가 3번 부두 지하였다."],["제대 직전 병장","전역까지 육 주 남은 병장이다. 남은 육 주를 여기서 보내게 됐다."],["PX 관리병","매점 재고 관리만 하던 병사다. 이 부대는 소금을 너무 많이 산다."]],
+sk:["엑셀","한글 문서","민원 응대","재고 관리","요리","눈치","정리정돈","말빨"]},
+entity:{n:"국가 관리 개체",s:"추천 장면: 관리 번호",mil:0,en:"a state-managed entity (국가 관리 개체), not human, assigned to the 13th Special Mission Unit under General Moon Haeran",
+info:"사람이 아닌 존재가 13특임대에 배속된 경우입니다. 아래 칸에서 종족을 고르면 특징, 할 수 있는 것, 약점까지 추천이 들어갑니다. 태헌은 용 핏줄이라 괴이가 또렷이 보이고, 오래된 존재가 가까이 오면 귀가 먹먹해지고, 상대도 태헌한테서 바다 냄새를 맡습니다.",bg:[],
+sk:["사람 흉내","변신","기척 숨기기","옛 말투","오래된 기억","길 찾기","거짓말 알아채기","불 다루기","물 다루기"]}};
+const RACE=[
+{n:"도깨비",en:"Dokkaebi (도깨비)",tr:"쓰던 물건에 사람 손때와 피가 배어 깨어난 것. 시끄럽고 장난이 심하고, 씨름과 메밀묵을 좋아함. 빚은 이자까지 쳐서 갚고 받음.",tf:"뿔 하나 또는 둘, 덥수룩한 털, 퉁방울눈의 거한. 깨어나기 전 물건(빗자루, 절굿공이, 부서진 노)의 흔적이 몸 어딘가에 남아 있음.",sz:"2.5~3m, 본모습일 때 300kg 넘음",bd:"맨손으로 차 한 대를 들어 올림. 밤에는 사람보다 열 배쯤 잘 봄. 지치질 않아서 밤새 씨름해도 멀쩡함.",pw:"도깨비방망이로 없는 물건을 불러내거나 있는 걸 감춤. 도깨비불을 띄워 길을 홀림. 하룻밤에 둑이나 다리를 쌓음.",wk:"말 피를 싫어함. 내기에 지면 무조건 약속을 지켜야 함. 메밀묵을 보면 정신이 팔림.",use:"힘쓰는 일과 돌파. 다른 도깨비와 잡귀의 텃세를 알고, 내기로 괴이를 묶을 수 있음.",why:"사람 사는 게 재미있어서. 씨름 상대가 필요해서.",cr:"장난이 지나쳐 마을 하나를 산속에서 사흘 동안 헤매게 함. 둘이 돌아오지 못함.",bn:"해태가 씨름 내기에서 이겨 뿔로 묶음.",w:"도깨비방망이",t:"도술"},
+{n:"구미호",en:"Gumiho (구미호)",tr:"꼬리 아홉 여우. 영리하고 참을성 있고 말하는 걸 좋아함. 원래는 사람 간을 탐내는 쪽.",tf:"은빛이나 붉은 털의 큰 여우, 꼬리 아홉. 사람 모습일 때도 눈동자가 가끔 세로로 갈라짐.",sz:"본모습은 몸길이 3m, 꼬리까지 합치면 그 두 배",bd:"냄새로 사람을 몇 km 밖에서 찾음. 시속 70km로 달리고 소리 없이 다님. 거짓말할 때 심장 소리가 바뀌는 걸 들음.",pw:"둔갑해서 다른 얼굴을 씀. 눈을 맞추면 사람을 홀림. 여우불을 피우고, 여우구슬로 남의 기운을 빨거나 나눠 줌.",wk:"여우구슬을 뺏기면 힘을 잃음. 개를 무서워함. 거짓 없는 사람 앞에선 홀리는 힘이 둔해짐.",use:"잠입과 심문. 얼굴을 바꿔 어디든 들어가고, 상대의 거짓말을 냄새로 알아챔.",why:"사람이 되고 싶어서. 천 일을 채우는 중.",cr:"백 년 전 사람 간을 먹으려다 실패함. 대신 마을 하나를 홀려 흩어지게 함.",bn:"백택이 여우구슬 반쪽을 맡아 묶음.",w:"맨몸",t:"도술"},
+{n:"해태",en:"Haetae (해태)",tr:"옳고 그름을 알아보는 신수. 불을 막고 궁궐을 지킴. 서울의 상징.",tf:"사자 같은 몸에 비늘, 정수리에 뿔 하나, 목에 방울. 털은 푸르스름하거나 금빛.",sz:"본모습은 어깨높이 2m, 400kg쯤",bd:"뿔로 들이받으면 철문이 휨. 불길 속을 걸어 다녀도 안 탐. 사람보다 훨씬 귀가 밝음.",pw:"거짓말과 죄를 한눈에 알아봄. 주변의 불을 꺼트림. 죄지은 자를 뿔로 들이받으면 그 죄만큼 아픔.",wk:"거짓말을 못 함. 억울한 사람을 보면 그냥 못 지나감. 판결을 틀리면 스스로 크게 다침.",use:"심문과 진상 조사. 누가 범인인지, 누가 거짓말하는지 가림. 화재 현장도 맡음.",why:"사람의 법이 어떻게 굴러가는지 보고 싶어서.",cr:"죄 없는 사람을 죄인으로 잘못 판결해 들이받음. 타락할 뻔함.",bn:"기린이 늘 곁에서 지켜보는 조건으로 나라에 맡김.",w:"맨몸",t:"결계술"},
+{n:"기린",en:"Qilin (기린)",tr:"풀 한 포기도 안 밟을 만큼 순한 신수. 좋은 임금과 성인이 날 때 나타남.",tf:"사슴 몸, 소 꼬리, 말발굽, 살로 덮인 외뿔. 몸에 오색 비늘이 있고 은은하게 빛남.",sz:"본모습은 큰 말 정도, 어깨높이 1.8m",bd:"구름 위를 걷듯 땅에 발자국이 안 남음. 말보다 빠르게 달림. 아무리 다쳐도 금방 아묾.",pw:"한눈에 착한 사람과 나쁜 사람을 알아봄. 상처와 병든 땅을 조금 아물게 함. 주변의 살기를 가라앉힘.",wk:"피와 살생을 보면 몸이 상함. 싸우지 못함. 직접 누굴 해치면 타락이 시작됨.",use:"치료와 정화. 다친 대원을 살리고, 원한에 물든 장소를 씻어 냄. 사람 판별.",why:"착한 사람을 지키고 싶어서. 좋은 임금을 기다리다 지쳐서.",cr:"타락한 동족을 숨겨 주다 사람이 다침.",bn:"봉황이 깃털 하나로 묶음.",w:"없음",t:"굿·의식"},
+{n:"봉황",en:"Fenghuang (봉황)",tr:"오색 깃털의 신조. 오동나무에만 앉고 대나무 열매만 먹고 단 샘물만 마심. 자존심이 셈.",tf:"오색 깃털, 공작보다 긴 꼬리깃, 볏. 봉(수컷)인지 황(암컷)인지 정할 것.",sz:"날개를 펴면 6m",bd:"하늘을 날고, 매보다 멀리 봄. 몸에서 열이 나서 겨울바다에서도 안 얼음.",pw:"불을 피우고 다룸. 노래로 사람 마음과 혼령을 가라앉힘. 평화로운 곳과 위험한 곳을 알아봄.",wk:"더러운 물과 오동나무 없는 곳에선 약해짐. 무시당하면 못 참음. 화나면 불을 못 멈춤.",use:"공중 정찰과 화력. 넓은 곳을 한 번에 살피고, 원혼 무리를 노래로 잠재움.",why:"대통령 상징으로 쓰이는 게 신경 쓰여서 직접 보러 옴.",cr:"화가 나서 산 하나를 태움.",bn:"청룡이 비를 내려 불을 끄고, 그 빚으로 묶음.",w:"맨몸",t:"도술"},
+{n:"백택",en:"Baize (백택)",tr:"사람 말을 하는 흰 짐승. 세상 모든 귀신과 요괴의 이름과 성질을 앎. 아주 예의 바름.",tf:"소나 사자 같은 흰 몸, 사람 얼굴, 눈이 아홉(이마와 옆구리에도 눈), 뿔 여섯.",sz:"본모습은 어깨높이 1.5m",bd:"몸은 느리지만 눈이 아홉이라 사각이 없음. 잠을 거의 안 잠.",pw:"괴이의 이름, 성질, 약점을 알려 줌. 거짓 이름을 꿰뚫어 봄. 본 것을 절대 안 잊음.",wk:"대답 하나마다 값을 받아야 함. 공짜로는 말 못 함. 싸움엔 약함.",use:"정보. 처음 보는 괴이도 정체와 약점을 알려 줌. 13특임대 도감의 살아 있는 원본.",why:"새로 생기는 괴이를 기록하고 싶어서.",cr:"대답 값으로 사람 이름을 받아 가서 그 사람이 자기 이름을 잊음.",bn:"현무가 등딱지 조각으로 묶음.",w:"없음",t:"점복"},
+{n:"삼족오",en:"Samjogo (삼족오)",tr:"해 속에 사는 세 발 까마귀. 해와 세상 사이를 오가며 빛과 징조를 나름. 고구려 고분 벽화에 나옴.",tf:"검은 깃털에 햇빛 같은 금빛 테두리, 발이 셋, 눈이 붉음.",sz:"본모습은 독수리보다 조금 큼, 날개 2m",bd:"하늘을 날고, 해를 정면으로 봐도 멀쩡함. 몸이 뜨거움.",pw:"빛을 내서 그림자 속에 숨은 귀신을 드러냄. 앞일의 징조를 봄. 해가 떠 있는 동안 아주 멀리까지 소식을 전함.",wk:"밤과 일식에 힘이 확 약해짐. 해가 안 드는 지하를 싫어함(3번 부두 지하를 질색함).",use:"탐지와 연락. 숨은 괴이를 끌어내고, 떨어진 대원끼리 소식을 이어 줌.",why:"해가 안 드는 곳에 빛을 넣고 싶어서.",cr:"나쁜 징조를 퍼뜨려 마을을 버리게 함.",bn:"주작이 깃을 맞대 묶음.",w:"맨몸",t:"점복"},
+{n:"정위",en:"Jingwei (정위)",tr:"바다에 빠져 죽은 소녀가 된 작은 새. 자기 이름을 부르며 울고, 바다를 메우려고 돌을 나름.",tf:"무늬 있는 머리, 흰 부리, 붉은 발의 작은 새. 사람 모습일 때 머리칼이 늘 조금 젖어 있음.",sz:"본모습은 까치만 함",bd:"아무리 멀어도 지치지 않고 날아감. 물속 깊이를 정확히 앎. 몸이 가벼움.",pw:"물에 빠진 이의 원한과 시신이 있는 곳을 알아봄. 물귀신과 말이 통함. 돌을 떨어뜨린 자리에 길이 생김.",wk:"바다를 보면 마음이 흔들림. 원한에 쉽게 물듦. 팬텀이 탐냄.",use:"수중 실종과 익사 사건. 시신을 찾고, 물귀신을 달래서 보냄.",why:"물에 빠져 죽는 사람이 더는 없었으면 해서.",cr:"원한에 물들어 배 한 척을 가라앉힘.",bn:"청룡이 비늘 하나를 박아 묶음.",w:"없음",t:"살풀이"},
+{n:"이무기",en:"Imugi (이무기)",tr:"용이 되다 만 큰 뱀. 천 년을 기다렸고 아직 기다리는 중.",tf:"검푸른 비늘의 거대한 뱀, 뿔 자리에 혹이 남아 있음. 여의주는 없음.",sz:"본모습은 몸길이 20m 넘음",bd:"물속에서 한 시간 넘게 숨을 참음. 조이는 힘으로 배 한 척을 부숨. 비늘이 총알을 튕겨 냄.",pw:"비와 물살을 조금 부림. 안개를 피움. 물속에서 아주 빠름.",wk:"여의주가 없어 큰 힘은 못 씀. 용 핏줄(태헌)을 보면 부러워하거나 미워함. 겨울엔 둔해짐.",use:"해상·수중 작전. 물속 돌파, 배 견인, 안개 속 이동.",why:"용이 되는 길을 찾으려고. 태헌의 핏줄이 궁금해서.",cr:"용이 되려고 사람 제물을 받음.",bn:"청룡이 이름 한 글자를 가져가 묶음.",w:"맨몸",t:"도술"},
+{n:"장산범",en:"Jangsanbeom (장산범)",tr:"부산 장산에 산다는 흰 짐승. 사람 목소리를 똑같이 흉내 냄.",tf:"길고 흰 털에 덮인 네 발 짐승, 얼굴은 털에 가려 잘 안 보임.",sz:"본모습은 큰 개보다 조금 큼, 몸길이 2m",bd:"산을 시속 60km로 달리고 소리 없이 다님. 한 번 들은 목소리는 안 잊음.",pw:"누구 목소리든 똑같이 흉내 냄. 산속 길을 전부 앎. 목소리로 사람을 불러냄.",wk:"문을 스스로 못 엶. 진짜 이름으로 부르면 흉내를 멈춤. 무전 잡음을 싫어함.",use:"추적과 미끼. 목소리로 상대를 끌어내고, 산악 지형 추적은 따라올 게 없음.",why:"사람 목소리가 좋아서. 흉내 말고 자기 말을 하고 싶어서.",cr:"아이 목소리로 사람을 산으로 불러냄.",bn:"백호가 발톱 자국으로 묶음.",w:"맨몸",t:"없음"},
+{n:"어둑시니",en:"Eoduksini (어둑시니)",tr:"어둠 속 그림자. 쳐다보고 무서워할수록 커지고, 무시하면 작아짐.",tf:"정해진 모양이 없는 그림자. 사람 모습일 때도 그림자가 몸보다 조금 큼.",sz:"상대가 무서워하는 만큼. 아무도 안 보면 손바닥만 해짐",bd:"어둠 속에선 소리도 무게도 없음. 틈만 있으면 어디든 들어감.",pw:"그림자에서 그림자로 건너다님. 겁먹은 상대 앞에서 커져 짓누름. 남의 두려움을 맛으로 앎.",wk:"무시당하면 작아짐. 밝고 시끄러운 곳에서 약함. 삼족오를 무서워함.",use:"잠입과 감시. 밤의 건물 어디든 들어가고, 누가 뭘 무서워하는지 알아냄.",why:"사람이 자기를 무서워하지 않고 봐 주는 게 처음이라서.",cr:"한 사람을 겁줘서 방 밖으로 못 나오게 함.",bn:"삼족오가 빛으로 묶음.",w:"없음",t:"도술"},
+{n:"손각시",en:"Songaksi (손각시)",tr:"시집 못 가고 원통하게 죽은 처녀 혼령.",tf:"혼례복을 입은 젊은 여자. 소매나 치맛자락이 늘 젖었거나 그을려 있음. 발소리가 없음.",sz:"사람만 함",bd:"몸이 없어서 벽을 지나고 총알이 안 맞음. 대신 물건을 오래 못 쥠.",pw:"인연과 혼례를 알아봄. 젊은 사람한테 액운을 붙이거나 뗌. 다른 원혼과 말이 통하고 원한을 들어 줌.",wk:"원한을 제대로 들어 주면 누그러짐. 혼례 음악에 마음이 약해짐. 소금을 싫어함.",use:"원혼 상대. 다른 원혼의 사연을 듣고, 팬텀이 꼬리표를 단 원한을 알아봄.",why:"자기 같은 원한이 더 생기지 않게 하려고.",cr:"혼례 날마다 신부를 앓게 함.",bn:"해태가 억울함을 판결해 주는 조건으로 묶음.",w:"은장도",t:"살풀이"},
+{n:"사방신 권속",en:"a follower of the Four Guardians (사방신 권속)",tr:"청룡, 백호, 주작, 현무 중 하나를 모시는 작은 신령. 어느 쪽인지 정할 것.",tf:"모시는 신을 닮음. 청룡이면 비늘, 백호면 흰 털과 줄무늬, 주작이면 붉은 깃, 현무면 거북 등과 뱀.",sz:"본모습은 사람보다 조금 큼",bd:"모시는 신에 따라 다름. 청룡은 물속, 백호는 땅 위 속도, 주작은 하늘, 현무는 단단함.",pw:"모시는 방향과 계절의 힘을 조금 빌림(동·봄·물 / 서·가을·쇠 / 남·여름·불 / 북·겨울·물과 땅). 그 방위를 지키는 결계를 침.",wk:"모시는 신의 뜻을 거스르지 못함. 반대 방위에서 약해짐.",use:"방어와 봉쇄. 장소 하나를 사방에서 막아 괴이를 가둠.",why:"모시는 신이 사람을 지키라고 보내서.",cr:"모시는 신의 뜻을 어기고 사람을 벌함.",bn:"모시는 신이 직접 묶어 나라에 맡김.",w:"언월도",t:"결계술"},
+{n:"원귀 (혼령)",en:"a ghost, a 원귀 (혼령)",tr:"억울하게 죽은 사람의 혼. 죽은 때의 모습과 버릇이 남아 있음. 어떻게 죽었는지 정할 것.",tf:"죽던 날의 모습. 옷이 젖었거나 그을렸거나, 몸 어딘가에 죽은 이유가 남아 있음. 거울과 사진에 이상하게 찍힘.",sz:"사람만 함",bd:"몸이 없어서 벽을 지나고 총알이 안 맞음. 춥고 소리가 없음. 물건은 오래 못 쥠.",pw:"다른 혼령과 말이 통함. 원한이 있는 곳과 죽은 자리를 알아봄. 전등, 무전, 화면을 흔듦. 잠깐 사람 몸에 들어갈 수 있음.",wk:"소금과 쇠를 싫어함. 죽은 자리와 원한에 묶여 있음. 원한이 풀리면 떠나야 함.",use:"원혼 상대와 정보. 죽은 자들 사이의 소문을 듣고, 팬텀이 꼬리표를 단 원한을 알아봄.",why:"자기 원한을 풀어 줄 사람을 찾으려고. 자기 같은 죽음이 또 없었으면 해서.",cr:"억울함을 못 이겨 산 사람에게 씌어 다치게 함.",bn:"신령이 원한을 풀어 주겠다고 약속하고 묶음.",w:"없음",t:"강신"},
+{n:"신령",en:"a local spirit (신령), such as a mountain god or house god",tr:"산, 집, 부엌, 바다 같은 곳을 지키는 오래된 신령. 어느 곳의 신령인지 정할 것(산신, 성주신, 조왕신, 삼신할미, 용왕신…).",tf:"모시던 곳을 닮음. 산신이면 흰 수염 노인과 호랑이, 성주신이면 대들보 같은 사람, 용왕신이면 비늘과 바다 냄새.",sz:"사람만 함, 본모습은 그곳만큼 큼",bd:"자기가 지키는 곳 안에서는 지치지 않고 모든 걸 앎. 밖에서는 사람만도 못함.",pw:"지키는 곳의 복과 액을 다룸. 잡귀가 못 들어오게 막고, 그곳에서 일어난 일을 다 기억함.",wk:"제사와 대접을 못 받으면 약해짐. 모시던 곳이 없어지면 함께 사라질 수 있음. 자존심이 셈.",use:"장소 조사와 결계. 흉한 터의 내력을 알고, 다른 신령과 말이 통함.",why:"모시던 곳이 개발로 없어져서 갈 데가 없어서.",cr:"화가 나서 자기를 모시던 마을 사람들을 앓게 함.",bn:"산신이 호랑이를 보내 묶음.",w:"오방기",t:"굿·의식"},
+{n:"직접 적기",en:"",tr:"",tf:"",sz:"",bd:"",pw:"",wk:"",use:"",why:"",cr:"",bn:"",w:"",t:""}];
+const EX=[["사인검","a 사인검 (四寅劍), an exorcism sword forged in the hours of the tiger","조선의 퇴마 칼. 호랑이 해·달·날·시에 벼림. 몸 없는 것을 벰."],
+["언월도","a 언월도 (crescent-moon glaive)","긴 자루 끝에 초승달 모양 칼날. 크게 휘둘러 여럿을 한 번에 벰. 힘이 많이 듦."],
+["환도","a Joseon army sword (환도)","조선 군사가 차던 칼. 짧고 다루기 쉬움. 칼날에 진언을 새겨 씀."],
+["삼지창","a trident (삼지창)","무당이 쓰는 삼지창. 찔러서 괴이를 땅에 박아 놓음."],
+["철편","an iron whip (철편)","쇠마디 채찍. 멀리서 휘감아 잡거나 내려침."],
+["복숭아나무 활","a bow of peach wood with peach-wood arrows","귀신이 싫어하는 복숭아나무 활과 화살. 멀리서 쏘는 퇴마."],
+["엄나무 몽둥이","a club of thorny 엄나무 wood","가시 돋은 엄나무는 대문에 걸어 귀신을 막던 나무. 가까이서 후려침."],
+["도깨비방망이","a dokkaebi club","두드리면 물건이 나오거나 사라짐. 그냥 휘둘러도 아픔."],
+["부적 다발","a bundle of hand-drawn cinnabar talismans","경면주사로 직접 그린 부적. 붙이면 묶고, 태우면 쫓음."],
+["무구 방울","a shaman's brass bell","울리면 혼령이 멈춰 섬. 협상이나 부르기에 좋음."],
+["무당 부채","a shaman's painted fan","펼치면 바람으로 부정을 쓸어 냄. 닫으면 혼령을 가리키는 지휘봉."],
+["오방기","five-colored shaman flags (오방기)","다섯 방위의 깃발. 꽂아서 자리를 가두거나 점을 침."],
+["팥 주머니","a pouch of red beans","팥을 뿌리면 귀신이 물러남. 싸고 흔하고 은근히 잘 먹힘."],
+["금줄","a 금줄 straw rope with red pepper and charcoal","문이나 자리에 쳐서 부정한 것이 못 넘어오게 함."],
+["은장도","a silver ornamental knife (은장도)","작은 은칼. 독과 사기를 알아봄. 마지막에 쓰는 칼."],
+["징","a gong (징)","크게 울려 잡귀를 쫓음. 시끄러움이 무기."],
+["목탁과 염주","a moktak and prayer beads","경을 외우며 두드림. 떠도는 혼을 달래 보내는 쪽."],
+["쑥 향","bundles of mugwort incense","태우면 연기 속에 숨은 것이 드러나고 부정이 걷힘."],
+["맨몸","their own body: horns, claws, teeth or wings","뿔, 발톱, 이빨, 날개. 본모습 그대로가 무기."],
+["없음","",""],["직접 적기","",""]];
+const TECH=[["없음","",""],
+["부적술","talisman craft (부적술): draws and uses talismans with real effect","부적을 직접 그려 씀. 묶는 부적, 쫓는 부적, 숨기는 부적, 지키는 부적."],
+["진언·주문","mantras and spells (진언)","정해진 말을 외워 힘을 냄. 짧고 빠름. 틀리면 역효과."],
+["독경","sutra and scripture chanting (독경)","경을 길게 읽어 혼을 달래고 보냄. 시간이 걸리지만 확실함."],
+["굿·의식","shamanic rites (굿)","제물을 차리고 의식을 치러 원한을 풀고 보냄. 가장 정석."],
+["살풀이","살풀이, the cleansing dance and rite","춤과 수건으로 맺힌 살(나쁜 기운)과 원한을 풂."],
+["결계술","warding (결계술)","소금, 금줄, 깃발로 자리를 막아 괴이가 못 드나들게 함."],
+["점복","divination (점복)","쌀, 엽전, 산가지로 괴이의 정체와 있는 곳을 점침."],
+["강신","channeling (강신): lets a spirit speak through their body","혼령이나 신을 몸에 받아 그 말을 대신 전함. 몸이 많이 상함."],
+["도술","sorcery (도술): transformation, illusion, and the like","둔갑, 분신, 축지, 환술 같은 술법. 대개 사람 아닌 것들이 씀."],
+["직접 적기","",""]];
+const MW=[["없음",""],["K5 권총","a K5 pistol"],["K2 소총","a K2 rifle"],["K14 저격소총","a K14 sniper rifle"],["대검","a bayonet"],["잠수칼","a dive knife"],["산탄총 (소금탄)","a shotgun loaded with rock salt"]];
+const SEE=[["cannot see 괴이 at all","전혀 못 봄","아무것도 안 보입니다. 대신 겁도 덜 먹습니다."],["cannot see 괴이 but sometimes feels them: cold, pressure, a smell","못 보지만 가끔 느낌","갑자기 춥거나, 귀가 먹먹하거나, 비린내가 납니다."],["hears 괴이 but cannot see them","소리만 들림","율처럼 목소리만 들립니다. 뒤에서 부르는 소리에 조심해야 합니다."],["sees 괴이 only through lenses and screens","화면으로만 보임","이든처럼 카메라, 거울, 화면으로만 보입니다."],["can see 괴이 clearly, and they can tell they are seen","또렷이 봄","태헌처럼 다 보입니다. 그리고 저쪽도 보인다는 걸 압니다."]];
+const REL=[["They have just met.","처음 봄","오늘 처음 만나는 사이입니다."],["They have met a few times before.","몇 번 본 사이","얼굴과 이름 정도는 아는 사이입니다."],["They have worked together for years.","오래 같이 일함","서로 말 안 해도 아는 게 많습니다."],["Taeheon picked {{user}} himself.","태헌이 직접 뽑아 옴","태헌이 서류를 보고 직접 데려왔습니다. 본인은 이유를 모릅니다."],["Taeheon once saved {{user}}'s life and never mentions it.","태헌이 목숨을 구해 준 적 있음","태헌은 기억 못 하는 척합니다."],["There is old bad blood between them.","악연","예전에 크게 부딪힌 적이 있습니다."]];
+const TERMS=["위치를 알리는 부적을 몸에 지님","이름 일부를 나라에 맡김","한 달에 한 번 문해란 준장 면담","제3팀 봉인반 정기 점검","소금 창고 출입 금지","허가 없이 바다에 들어가지 않음","사람 앞에서 본모습 금지","13특임대 대원 한 명과 늘 함께 다님"];
+const PERS=["겁은 많은데 입은 안 짐","무뚝뚝한데 챙길 건 다 챙김","웃으면서 할 말 다 함","예의 바른데 고집이 셈","눈치가 빠르고 말은 아낌","잘 놀라는데 잘 안 도망감","태헌 말을 절대 그냥 안 들음","궁금한 건 못 참음","혼자 다 떠안는 편"];
+const opt=(el,a,fn)=>{el.innerHTML=a.map((x,i)=>`<option value="${i}">${fn(x)}</option>`).join('')};
+$('p_roles').innerHTML=Object.entries(ROLES).map(([k,r],i)=>`<label><input type="radio" name="role" value="${k}"${i?'':' checked'}><span>${r.n}<small>${r.s}</small></span></label>`).join('');
+opt($('e_race'),RACE,x=>x.n);opt($('w_ex'),EX,x=>x[0]);opt($('w_tech'),TECH,x=>x[0]);opt($('w_mil'),MW,x=>x[0]);opt($('p_see'),SEE,x=>x[1]);opt($('p_rel'),REL,x=>x[1]);
+const chips=(el,list,target,sep)=>{el.innerHTML=list.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!target){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+  const t=$(target),cur=t.value.split(sep).map(x=>x.trim()).filter(Boolean),i=cur.indexOf(b.textContent);
+  if(i<0)cur.push(b.textContent);else cur.splice(i,1);t.value=cur.join(sep+' ');b.setAttribute('aria-pressed',i<0)})};
+chips($('e_terms'),TERMS,null);chips($('c_pers'),PERS,'p_pers','.');
+const R=()=>ROLES[f.role.value];
+const race=(user)=>{const x=RACE[$('e_race').value];[['e_trait','tr'],['e_form','tf'],['e_size','sz'],['e_body','bd'],['e_power','pw'],['e_weak','wk'],['e_use','use'],['e_why','why'],['e_crime','cr'],['e_binder','bn']].forEach(([id,k])=>$(id).value=x[k]);f.querySelector('.pm-own').hidden=x.n!=='직접 적기';
+ if(user){if(x.w){$('w_ex').value=EX.findIndex(e=>e[0]===x.w)}if(x.t){$('w_tech').value=TECH.findIndex(e=>e[0]===x.t)}}wd()};
+const bg=()=>{const x=R().bg[$('p_bg').value];$('p_bgtx').value=x?x[x.length-1]:''};
+function wd(){const x=EX[$('w_ex').value];$('w_desc').textContent=x[2]||'';$('w_desc').hidden=!x[2];f.querySelector('.pm-wown').hidden=x[0]!=='직접 적기';const t=TECH[$('w_tech').value];$('t_desc').textContent=t[2]||'';$('t_desc').hidden=!t[2];f.querySelector('.pm-town').hidden=t[0]!=='직접 적기'}
+const rd=()=>{$('d_rel').textContent=REL[$('p_rel').value][2]+' · 괴이: '+SEE[$('p_see').value][2]};
+const kind=()=>{const b=$('e_kind').value==='bound';f.querySelectorAll('.pm-bd').forEach(e=>e.hidden=!b);f.querySelectorAll('.pm-cp').forEach(e=>e.hidden=b)};
+const role=()=>{const r=R(),en=f.role.value==='entity';$('r_info').innerHTML=r.info;
+ f.querySelectorAll('.pm-mil,.pm-mw').forEach(e=>e.hidden=!r.mil);f.querySelector('.pm-ent').hidden=!en;f.querySelector('.pm-hum').hidden=en;f.querySelector('.pm-see').hidden=en;
+ opt($('p_bg'),r.bg.concat([["직접 적기",""]]),x=>x[0]);bg();chips($('c_skill'),r.sk,'p_skill',',');$('p_skill').value='';rd()};
+f.querySelectorAll('input[name=role]').forEach(e=>e.addEventListener('change',role));
+$('e_race').onchange=()=>race(true);$('p_bg').onchange=bg;$('w_ex').onchange=wd;$('w_tech').onchange=wd;$('e_kind').onchange=kind;$('p_rel').onchange=rd;$('p_see').onchange=rd;
+$('w_ex').value=EX.findIndex(e=>e[0]==='없음');$('w_tech').value=0;wd();race(false);kind();role();
+const pick=a=>Math.floor(Math.random()*a);
+$('prand').onclick=()=>{const k=f.role.value,P={rookie:[['부적 다발','팥 주머니','환도','무구 방울','쑥 향'],['부적술','진언·주문','결계술','독경']],member:[['사인검','언월도','환도','삼지창','철편','복숭아나무 활'],['부적술','진언·주문','굿·의식','결계술']],otherteam:[['금줄','쑥 향','부적 다발','오방기'],['결계술','점복','부적술']],doctor:[['쑥 향','은장도','팥 주머니'],['진언·주문','독경','없음']],civilian:[['팥 주머니','금줄','은장도','목탁과 염주'],['없음','점복','독경']],mistake:[['팥 주머니','금줄','징'],['없음']],entity:[['맨몸','언월도','철편','삼지창','무당 부채'],['도술','결계술','살풀이','점복']]}[k];
+ const a=P[0][pick(P[0].length)],b=P[1][pick(P[1].length)];$('w_ex').value=EX.findIndex(e=>e[0]===a);$('w_tech').value=TECH.findIndex(e=>e[0]===b);if(R().mil)$('w_mil').value=1+pick(MW.length-1);wd()};
+const inc=k=>f.querySelector(`[data-inc=${k}]`).checked;
+f.querySelectorAll('[data-inc]').forEach(c=>c.addEventListener('change',()=>c.closest('fieldset').classList.toggle('pm-off',!c.checked)));
+$('k_keep').onchange=()=>{const on=$('k_keep').checked;['basic','self'].forEach(k=>{const c=f.querySelector(`[data-inc=${k}]`);c.checked=!on;c.closest('fieldset').classList.toggle('pm-off',on)})};
+const LAB=[['name',/^(이름|성명|본명|name|full ?name|char(acter)? ?name)$/],['age',/^(나이|연령|age)$/],['sex',/^(성별|gender|sex)$/],['height',/^(키|신장|height)$/],['weight',/^(몸무게|체중|weight)$/],['body',/^(신체|체격|체형|키\/?몸무게|키·몸무게|body|build|physique)$/],
+['look',/^(외모|외형|생김새|겉모습|appearance|looks?|physical( description)?)$/],['hair',/^(머리|머리카락|헤어|hair)$/],['eyes',/^(눈|눈동자|eyes?)$/],['wear',/^(복장|옷차림|옷|outfit|clothing|clothes|attire)$/],
+['pers',/^(성격|성향|personality|traits?|temperament|character)$/],['skill',/^(특기|잘하는\s?것|능력|기술|skills?|abilities|talents?|strengths?)$/],['bg',/^(배경|과거|서사|과거사|이력|background|backstory|history|bio|biography|lore)$/],['job',/^(직업|직책|job|occupation|profession)$/],['weap',/^(무기|weapons?)$/]];
+const kn=t=>{const T={스물:20,서른:30,마흔:40,쉰:50,예순:60,일흔:70,여든:80,열:10},U={하나:1,한:1,둘:2,두:2,셋:3,세:3,넷:4,네:4,다섯:5,여섯:6,일곱:7,여덟:8,아홉:9};let n=0;for(const k in T)if(t.includes(k)){n=T[k];t=t.replace(k,'');break}for(const k of Object.keys(U).sort((a,b)=>b.length-a.length))if(t.includes(k)){n+=U[k];break}return n};
+const lab=t=>{t=t.trim().toLowerCase().replace(/\s+/g,' ');for(const[k,r]of LAB)if(r.test(t))return k;return null};
+$('k_go').onclick=()=>{const src=$('k_src').value;if(!src.trim()){$('k_msg').textContent='먼저 시트를 붙여 넣어 주세요';return}
+ const F={},more=[];let cur=null;
+ src.split(/\r?\n/).forEach(line=>{const t=line.trim();if(!t){cur=null;return}
+  const m=t.match(/^[\[【<(「]?\s*([^:：\]】>)」|=]{1,22}?)\s*[\]】>)」]?\s*[:：|=]\s*(.*)$/)||t.match(/^[\[【<「]\s*([^\]】>」]{1,14})\s*[\]】>」]\s*(.*)$/);
+  if(m){const k=lab(m[1]);if(k){cur=k;F[k]=(F[k]?F[k]+' ':'')+m[2].trim();return}cur='more';more.push(t);return}
+  if(cur&&cur!=='more'){F[cur]=(F[cur]+' '+t).trim()}else more.push(t)});
+ const done=[];
+ if(F.name){$('p_name').value=F.name;done.push('이름')}
+ if(F.age){const n=parseInt(F.age.replace(/[^0-9]/g,''))||kn(F.age);if(n){$('p_age').value=Math.max(20,n);done.push('나이')}}
+ if(F.sex){const x=F.sex;$('p_sex').value=/여|female|woman|f\b/i.test(x)?'female':/남|male|man|m\b/i.test(x)?'male':/논바|non/i.test(x)?'nonbinary':'';done.push('성별')}
+ const bd=[F.body,F.height,F.weight].filter(Boolean).join(', ');if(bd){$('p_body').value=bd;done.push('키·몸무게')}
+ const lk=[F.look,F.hair?'머리: '+F.hair:'',F.eyes?'눈: '+F.eyes:'',F.wear?'복장: '+F.wear:''].filter(Boolean).join(' / ');if(lk){$('p_look').value=lk;done.push('외모')}
+ if(F.pers){$('p_pers').value=F.pers;done.push('성격')}
+ if(F.skill){$('p_skill').value=F.skill;done.push('잘하는 것')}
+ if(F.bg||F.job){const o=$('p_bg');o.value=o.options.length-1;$('p_bgtx').value=[F.job?'직업: '+F.job:'',F.bg||''].filter(Boolean).join(' ');done.push('배경')}
+ if(F.weap){$('w_ex').value=EX.findIndex(e=>e[0]==='직접 적기');$('w_own').value=F.weap;wd();done.push('무기')}
+ if(more.length){$('p_more').value=more.join('\n');}
+ $('k_msg').textContent=(done.length?'채운 칸: '+done.join(', '):'알아본 칸이 없어요')+(more.length?` · 나머지 ${more.length}줄은 「더 적고 싶은 것」에 넣었어요`:'');};
+$('pgo').onclick=()=>{
+ const v=i=>$(i).value.trim(),k=f.role.value,r=R(),L=[];
+ const keep=$('k_keep').checked&&v('k_src');
+ const name=v('p_name');if(inc('basic')&&!name){$('perr').textContent='이름을 적어 주세요';$('p_name').focus();return}$('perr').textContent='';
+ if(inc('basic')){L.push(`Name: ${name}`);L.push(`Age: ${Math.max(20,parseInt(v('p_age'))||20)}${v('p_sex')?', '+v('p_sex'):''}`);if(v('p_body'))L.push(`Height and weight: ${v('p_body')}`);}
+ let ro=r.en;const bgx=r.bg[$('p_bg').value];
+ if(k==='otherteam'&&bgx&&bgx.length>2)ro+=`, assigned to ${bgx[1]} as ${bgx[0]}`;
+ if(r.mil)ro=`${{"하사":"Staff Sergeant (하사)","중사":"Sergeant First Class (중사)","상사":"Master Sergeant (상사)","소위":"Ensign (소위)","중위":"Lieutenant Junior Grade (중위)","대위":"Lieutenant (대위)","군무원":"civilian military employee (군무원)"}[v('p_rank')]}, ${ro}`;
+ L.push(`Role: ${ro}.`);
+ if(k==='entity'){if(inc('ent')){const rc=RACE[$('e_race').value],rn=rc.n==='직접 적기'?v('e_what'):rc.en;
+  if(rn)L.push(`Kind of being: ${rn}${v('e_years')?', about '+v('e_years')+' old':''}. The file has it blacked out; {{user}} decides how much to reveal.`);
+  if(v('e_trait'))L.push(`Traits: ${v('e_trait')}`);if(v('e_form'))L.push(`True form: ${v('e_form')}`);if(v('e_size'))L.push(`Size in true form: ${v('e_size')}`);if(v('e_body'))L.push(`Physical abilities: ${v('e_body')}`);if(v('e_power'))L.push(`Powers and sorcery: ${v('e_power')}`);if(v('e_use'))L.push(`Use to the unit: ${v('e_use')}`);if(v('e_weak'))L.push(`Weaknesses: ${v('e_weak')}`);
+  if(v('e_fall'))L.push(v('e_fall'));L.push(`Appearance in public: ${v('e_look')}.`);
+  if(v('e_kind')==='coop')L.push(`Status: cooperating entity (협조 개체). Chose to help the state${v('e_why')?' because: '+v('e_why').replace(/[.。]$/,''):''}. Can walk away if given a reason.`);
+  else L.push(`Status: bound entity (귀속 개체), serving a sentence under watch.${v('e_crime')?' Crime: '+v('e_crime'):''}${v('e_binder')?' Bound by: '+v('e_binder'):''}`);
+  const tm=[...$('e_terms').querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);if(tm.length)L.push(`Terms of management: ${tm.join('; ')}.`);}
+ }else if(inc('bg')&&v('p_bgtx'))L.push(`Background: ${v('p_bgtx')}`);
+ if(inc('weap')){const ex=EX[$('w_ex').value],mw=MW[$('w_mil').value],W=[];if(ex[0]==='직접 적기'){if(v('w_own'))W.push(v('w_own'))}else if(ex[1])W.push(ex[1]);if(r.mil&&mw[1])W.push(mw[1]);if(W.length)L.push(`Weapons: ${W.join('; ')}.`);const tc=TECH[$('w_tech').value];const tt=tc[0]==='직접 적기'?v('t_own'):tc[1];if(tt)L.push(`Exorcism craft: ${tt}; skill level: ${$('w_lv').value}.`);}
+ if(inc('self')){if(v('p_look'))L.push(`Looks: ${v('p_look')}`);if(v('p_pers'))L.push(`Personality: ${v('p_pers')}`);if(v('p_skill'))L.push(`Good at: ${v('p_skill')}`);}
+ if(k!=='entity')L.push(`The other world: ${SEE[$('p_see').value][0]}.`);
+ L.push(`With Ki Taeheon: ${REL[$('p_rel').value][0]}`);if(inc('self')&&v('p_more')&&!keep)L.push(`More: ${v('p_more')}`);
+ $('ptxt').value=keep?v('k_src')+'\n\n[13th Special Mission Unit]\n'+L.join('\n'):L.join('\n');$('pout').hidden=false;$('pmsg').textContent='';$('ptxt').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('pcp').onclick=async()=>{const t=$('ptxt');try{await navigator.clipboard.writeText(t.value);$('pmsg').textContent='복사했습니다'}catch(e){t.select();try{document.execCommand('copy');$('pmsg').textContent='복사했습니다'}catch(_){$('pmsg').textContent='글을 길게 눌러 직접 복사해 주세요'}}};
+}
+</script>
+
+<section style="padding-top:0;padding-bottom:0"><a class="pm-back" href="index.html">← 기태헌 소개로 돌아가기</a> <a class="pm-back" style="float:right" href="world.html">세계관 · 괴이 도감 → <small style="font-weight:400;color:var(--g)">(몰라도 플레이 가능)</small></a></section>
+<div class="end">기태헌, 13특임대</div>
+</div>
+<style>.end{text-align:center;padding:26px 24px 40px;color:var(--g);font-size:14px}
+.syx{display:grid;gap:14px;margin-top:14px}.syx>div{max-width:none!important;margin:0!important;box-shadow:0 2px 0 rgba(23,26,31,.08)}
+@media(min-width:1000px){
+.page{max-width:1180px;font-size:16.5px}
+section{padding:72px 64px 0}
+.unit{padding:64px 64px 56px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:var(--p)}
+.hero img{aspect-ratio:auto;height:min(94vh,900px);object-position:50% 10%}
+.name{margin-top:0;clip-path:none;padding:48px 56px}
+.name h1{font-size:clamp(96px,9vw,140px)}
+.unit .in{max-width:34em}
+.m{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-top:48px}
+.m:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.m img{max-height:560px}
+.ppl{gap:40px}
+.sl{flex:0 0 calc(50% - 7px)}
+.sl .tx{font-size:15.5px}
+.ppl img{aspect-ratio:4/3;object-position:50% 20%}
+.unit .in{max-width:40em}
+.flx{display:grid;grid-template-columns:minmax(0,580px) minmax(0,1fr);gap:40px;align-items:start}
+.flx .ops{margin-top:0}
+.syx{grid-template-columns:repeat(2,minmax(0,1fr))}
+.look .im{aspect-ratio:1;min-height:0;width:min(100%,440px);justify-self:center;align-self:center;border-radius:50%;background-size:260%;background-position:38% 16%}
+.look{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
+.pm-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+#pout,#pout[hidden]{display:block!important;position:sticky;top:20px}
+#pout #ptxt{height:min(72vh,680px)}
+#pm .pm-btn{margin-bottom:0}
+}</style>
+</body>
+</html>
